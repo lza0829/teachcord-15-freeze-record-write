@@ -1,0 +1,124 @@
+:root {
+  --bg: #e8ecef;
+  --paper: #f4f6f8;
+  --ink: #1a2332;
+  --line: #2f5d8c;
+  --accent: #1f6f8b;
+  --estop: #d94a2b;
+  --ok: #1b7a4a;
+  --muted: #5c6b7a;
+  --dock: rgba(26, 35, 50, 0.92);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(47, 93, 140, 0.12), transparent 50%),
+    linear-gradient(180deg, #dfe5ea 0%, var(--bg) 40%, #edf0f3 100%);
+  min-height: 100vh;
+}
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 110px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--accent);
+}
+h1 {
+  margin: 0;
+  font-family: Sora, Manrope, sans-serif;
+  font-size: clamp(40px, 7vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.lede { margin: 10px 0 0; color: var(--muted); max-width: 28em; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-self: end;
+}
+.stats div {
+  background: var(--paper);
+  border: 1px solid rgba(47, 93, 140, 0.25);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+.stats b { display: block; font-family: Sora, sans-serif; font-size: 22px; }
+.stats span { color: var(--muted); font-size: 12px; }
+.stats .danger b { color: var(--estop); }
+.panel {
+  background: var(--paper);
+  border: 1px solid rgba(47, 93, 140, 0.2);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(26, 35, 50, 0.06);
+}
+h2 { margin: 0 0 14px; font-family: Sora, sans-serif; font-size: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+button {
+  border: 1px solid rgba(47, 93, 140, 0.35);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 600 13px Manrope, sans-serif;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.warn { background: var(--estop); color: #fff; border-color: var(--estop); }
+.hint { color: var(--muted); font-size: 13px; }
+.ok { color: var(--ok); font-weight: 700; }
+.bad { color: var(--estop); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid rgba(47, 93, 140, 0.15); padding: 8px 6px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.msg {
+  margin-top: 14px;
+  background: #eef2f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: var(--dock);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+}
+.dock button {
+  background: transparent;
+  color: #d7dee7;
+  border: none;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+.dock button.on { background: #fff; color: var(--ink); }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+}
