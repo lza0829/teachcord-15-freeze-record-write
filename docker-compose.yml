@@ -9,6 +9,7 @@ services:
     environment:
       数据目录: /data
       预置目录: /fixtures
+      冻证验收目录: /data/冻证验收
   frontend:
     build: ./frontend
     ports: ["7910:80"]

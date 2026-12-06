@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 运行期数据库与数据目录
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# 前端依赖与构建
+frontend/node_modules/
+frontend/dist/
+
+# 冻证验收导出件（由脚本/点验生成，目录与说明入库）
+冻证验收/*.json
+!冻证验收/README.md
+
+# 系统/编辑器
+.DS_Store
